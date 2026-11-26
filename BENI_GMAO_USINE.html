@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BÉNI GMAO | PAIN D'OR</title>
+<style>
+:root{--navy:#14283f;--orange:#ef8b25;--bg:#f4f6f9;--muted:#718096;--line:#e6ebf1}
+*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:var(--bg);color:#243447}
+.sidebar{position:fixed;inset:0 auto 0 0;width:235px;background:var(--navy);color:white;padding:24px 16px}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px}.brand span{color:var(--orange)}.sub{font-size:11px;color:#b8c5d3;margin:7px 0 30px}
+nav a{display:block;padding:12px 13px;color:#d7e0e9;text-decoration:none;border-radius:8px;margin:4px 0;font-size:14px}nav a.active,nav a:hover{background:#29425d;color:white}
+.main{margin-left:235px;padding:26px 32px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.top h1{margin:0;font-size:25px}.tag{background:#fff1df;color:#a85a09;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 3px 12px #14283f08}.label{font-size:12px;color:var(--muted)}.number{font-size:29px;font-weight:800;margin:10px 0 4px}.hint{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:18px}.panel h2{font-size:16px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;padding:10px;border-bottom:1px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid var(--line)}.status{padding:5px 8px;border-radius:20px;font-size:11px;background:#fff1df;color:#a85a09}.ok{background:#e8f7ef;color:#21834e}.danger{background:#fdecec;color:#b83a3a}
+.actions{display:flex;gap:8px;margin-top:14px}.btn{border:0;border-radius:7px;padding:10px 13px;background:var(--orange);color:#fff;font-weight:bold;cursor:pointer}.btn.secondary{background:#eaf0f6;color:var(--navy)}
+.list{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.muted{color:var(--muted)}
+.section{display:none}.section.active{display:block}.formrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}input,select{padding:10px;border:1px solid var(--line);border-radius:7px;background:white}
+@media(max-width:850px){.sidebar{position:static;width:auto}.main{margin:0;padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<aside class="sidebar"><div class="brand">BÉNI <span>GMAO</span></div><div class="sub">GESTION DE MAINTENANCE · PAIN D'OR</div>
+<nav>
+<a href="#" class="active" data-page="dashboard">▦ &nbsp; Tableau de bord</a>
+<a href="#" data-page="equipements">⚙ &nbsp; Équipements</a>
+<a href="#" data-page="interventions">🔧 &nbsp; Interventions</a>
+<a href="#" data-page="preventif">◷ &nbsp; Maintenance préventive</a>
+<a href="#" data-page="stock">▤ &nbsp; Stock & pièces</a>
+<a href="#" data-page="rapports">▥ &nbsp; Rapports</a>
+</nav></aside>
+<main class="main">
+<div class="top"><div><h1 id="title">Tableau de bord</h1><div class="muted" style="font-size:13px;margin-top:6px">Suivi technique de l'usine de production de pain</div></div><div class="tag">PAIN D'OR · SITE DE PRODUCTION</div></div>
+<section id="dashboard" class="section active">
+<div class="cards">
+<div class="card"><div class="label">Équipements enregistrés</div><div class="number">24</div><div class="hint">Machines et installations</div></div>
+<div class="card"><div class="label">Interventions ouvertes</div><div class="number">06</div><div class="hint">À traiter ou en cours</div></div>
+<div class="card"><div class="label">Préventifs à réaliser</div><div class="number">04</div><div class="hint">Cette semaine</div></div>
+<div class="card"><div class="label">Disponibilité estimée</div><div class="number">96%</div><div class="hint">Donnée de démonstration</div></div>
+</div>
+<div class="grid"><div class="panel"><h2>Dernières interventions</h2><table><thead><tr><th>ÉQUIPEMENT</th><th>PROBLÈME</th><th>PRIORITÉ</th><th>ÉTAT</th></tr></thead><tbody>
+<tr><td>Four rotatif F-01</td><td>Contrôle température</td><td>Normale</td><td><span class="status ok">Terminée</span></td></tr>
+<tr><td>Pétrin P-02</td><td>Bruit au niveau moteur</td><td>Haute</td><td><span class="status danger">Urgente</span></td></tr>
+<tr><td>Convoyeur C-01</td><td>Tension de bande</td><td>Moyenne</td><td><span class="status">En cours</span></td></tr>
+<tr><td>Groupe électrogène GE-01</td><td>Vidange périodique</td><td>Normale</td><td><span class="status">Planifiée</span></td></tr>
+</tbody></table><div class="actions"><button class="btn" onclick="show('interventions')">Voir les interventions</button><button class="btn secondary" onclick="alert('Formulaire de démonstration : connecter une base de données pour enregistrer réellement.')">+ Nouvelle demande</button></div></div>
+<div class="panel"><h2>Alertes atelier</h2><div class="list"><span>Pièce de pétrin : roulement</span><span class="status danger">Stock bas</span></div><div class="list"><span>Entretien four F-02</span><span class="status">À planifier</span></div><div class="list"><span>Contrôle sécurité convoyeur</span><span class="status">Cette semaine</span></div><div class="list"><span>Compresseur d'air</span><span class="status ok">Opérationnel</span></div></div></div>
+</section>
+<section id="equipements" class="section"><div class="panel"><h2>Parc des équipements</h2><table><tr><th>CODE</th><th>ÉQUIPEMENT</th><th>ZONE</th><th>ÉTAT</th></tr>
+<tr><td>F-01</td><td>Four rotatif</td><td>Cuisson</td><td><span class="status ok">Opérationnel</span></td></tr><tr><td>P-01</td><td>Pétrin industriel</td><td>Boulangerie</td><td><span class="status ok">Opérationnel</span></td></tr><tr><td>ML-01</td><td>Mélangeur</td><td>Préparation</td><td><span class="status">À contrôler</span></td></tr><tr><td>C-01</td><td>Convoyeur</td><td>Conditionnement</td><td><span class="status ok">Opérationnel</span></td></tr><tr><td>GE-01</td><td>Groupe électrogène</td><td>Énergie</td><td><span class="status ok">Opérationnel</span></td></tr></table><p class="muted">Équipements exemples à remplacer par l'inventaire réel de PAIN D'OR.</p></div></section>
+<section id="interventions" class="section"><div class="panel"><h2>Suivi des interventions</h2><div class="formrow"><input placeholder="Rechercher un équipement"><select><option>Tous les états</option><option>En attente</option><option>En cours</option><option>Terminée</option></select><button class="btn" onclick="alert('Pour enregistrer les demandes, une base de données et un serveur doivent être configurés.')">+ Créer une intervention</button></div><table><tr><th>N° OT</th><th>ÉQUIPEMENT</th><th>TYPE</th><th>TECHNICIEN</th><th>ÉTAT</th></tr><tr><td>OT-001</td><td>Pétrin P-02</td><td>Corrective</td><td>À affecter</td><td><span class="status danger">Urgente</span></td></tr><tr><td>OT-002</td><td>Four F-01</td><td>Préventive</td><td>Équipe maintenance</td><td><span class="status ok">Terminée</span></td></tr></table></div></section>
+<section id="preventif" class="section"><div class="panel"><h2>Plan de maintenance préventive</h2><table><tr><th>ÉQUIPEMENT</th><th>OPÉRATION</th><th>FRÉQUENCE</th><th>ÉCHÉANCE</th></tr><tr><td>Four rotatif</td><td>Nettoyage et contrôle brûleur</td><td>Hebdomadaire</td><td>À définir</td></tr><tr><td>Pétrin</td><td>Graissage et contrôle courroie</td><td>Mensuelle</td><td>À définir</td></tr><tr><td>Compresseur</td><td>Vidange et filtre</td><td>Selon compteur</td><td>À définir</td></tr></table></div></section>
+<section id="stock" class="section"><div class="panel"><h2>Pièces de rechange</h2><table><tr><th>ARTICLE</th><th>RÉFÉRENCE</th><th>QUANTITÉ</th><th>SEUIL</th><th>ALERTE</th></tr><tr><td>Roulement pétrin</td><td>R-6205</td><td>2</td><td>3</td><td><span class="status danger">Réapprovisionner</span></td></tr><tr><td>Courroie convoyeur</td><td>CV-110</td><td>6</td><td>2</td><td><span class="status ok">Disponible</span></td></tr><tr><td>Filtre compresseur</td><td>FC-08</td><td>4</td><td>2</td><td><span class="status ok">Disponible</span></td></tr></table></div></section>
+<section id="rapports" class="section"><div class="panel"><h2>Rapports de maintenance</h2><p>Les rapports pourront présenter les pannes par équipement, les temps d'arrêt, les coûts, les pièces consommées et les interventions réalisées.</p><button class="btn" onclick="window.print()">Imprimer cette vue</button><p class="muted">Les indicateurs affichés dans cette maquette sont fictifs et servent uniquement à illustrer l'interface.</p></div></section>
+<footer class="muted" style="font-size:11px;margin-top:25px">BÉNI GMAO · PAIN D'OR — Maquette initiale, données de démonstration.</footer>
+</main>
+<script>
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));document.getElementById('title').textContent=document.querySelector('nav a[data-page="'+id+'"]').textContent.trim().replace(/^▦|^⚙|^🔧|^◷|^▤|^▥/,'').trim()}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.page)}));
+</script></body></html>
